@@ -13,6 +13,14 @@ local function lua_var(args)
 	return 'local ' .. args[1] .. ' = ' .. args[2]
 end
 
+local function lua_setvalue(args)
+	return args[1] .. ' = ' .. args[2]
+end
+
+local function lua_return(args)
+	return 'return ' .. args[1]
+end
+
 local function lua_cycle(args, code)
 	return 'for ' .. args[1] .. ' = ' .. args[2] .. ', ' .. args[3] .. ' do\n' .. newCodeFragment(code) .. getEnd()
 end
@@ -36,6 +44,8 @@ local API = {
 	func = lua_func,
 	api = lua_api,
 	call = lua_call,
+	return = lua_return,
+	setvalue = lua_setvalue,
 }
 
 local program = {
